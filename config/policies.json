@@ -1,0 +1,48 @@
+{
+  "policies": [
+    {
+      "name": "blockmail-add-secret",
+      "policyType": "custom-code-inbound",
+      "handler": {
+        "export": "addBlockmailSecret",
+        "module": "$import(./modules/policies/add-blockmail-secret)"
+      }
+    },
+    {
+      "name": "blockmail-api-key",
+      "policyType": "api-key-inbound",
+      "handler": {
+        "export": "ApiKeyInboundPolicy",
+        "module": "$import(@zuplo/runtime)",
+        "options": {
+          "allowUnauthenticatedRequests": false,
+          "cacheTtlSeconds": 60
+        }
+      }
+    },
+    {
+      "name": "blockmail-rate-limit",
+      "policyType": "rate-limit-inbound",
+      "handler": {
+        "export": "RateLimitInboundPolicy",
+        "module": "$import(@zuplo/runtime)",
+        "options": {
+          "requestsAllowed": 100,
+          "windowSeconds": 60
+        }
+      }
+    },
+    {
+      "name": "blockmail-try-rate-limit",
+      "policyType": "rate-limit-inbound",
+      "handler": {
+        "export": "RateLimitInboundPolicy",
+        "module": "$import(@zuplo/runtime)",
+        "options": {
+          "requestsAllowed": 5,
+          "windowSeconds": 60
+        }
+      }
+    }
+  ]
+}
